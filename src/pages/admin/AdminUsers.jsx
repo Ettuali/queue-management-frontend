@@ -38,8 +38,8 @@ const AdminUsers = () => {
     try {
       // Fetching users with page/limit and branches for the dropdown
       const [userRes, branchRes] = await Promise.all([
-        api.get(`/users?page=${currentPage}&limit=${itemsPerPage}`),
-        api.get('/branches')
+        api.get(`/admin/users?page=${currentPage}&limit=${itemsPerPage}`),
+api.get('/admin/branches')
       ]);
       
       // Matching updated backend response: { success: true, count: X, users: [...] }
@@ -86,10 +86,10 @@ const AdminUsers = () => {
     onSubmit: async (values) => {
       try {
         if (selectedUser) {
-          await api.put(`/users/${selectedUser.id}`, values);
+          await api.put(`/admin/users/${selectedUser.id}`);
           toast.success("User updated successfully!");
         } else {
-          await api.post("/users", values);
+          await api.post("/admin/users", values);
           toast.success("User created successfully!");
         }
         setIsFormModalOpen(false);
@@ -104,7 +104,7 @@ const AdminUsers = () => {
   // --- EVENT HANDLERS ---
   const handleEdit = async (user) => {
     try {
-      const res = await api.get(`/users/${user.id}`);
+      const res = await api.get(`/admin/users/${user.id}`);
       const userData = res.data.user;
       setSelectedUser(userData);
       
@@ -125,7 +125,7 @@ const AdminUsers = () => {
 
   const confirmDelete = async () => {
     try {
-      await api.delete(`/users/${selectedUser.id}`);
+      await api.delete(`/admin/users/${selectedUser.id}`);
       toast.warning("User has been removed.");
       setIsDeleteModalOpen(false);
       fetchData();

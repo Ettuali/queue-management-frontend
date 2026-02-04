@@ -18,7 +18,7 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 const AdminBranches = () => {
   const [branches, setBranches] = useState([]);
   const [loading, setLoading] = useState(false);
-  
+
   // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -33,8 +33,10 @@ const AdminBranches = () => {
     setLoading(true);
     try {
       // Use the paginated endpoint: /branches?page=X&limit=Y
-      const res = await api.get(`/branches?page=${currentPage}&limit=${itemsPerPage}`);
-      
+      const res = await api.get(
+        `/admin/branches?page=${currentPage}&limit=${itemsPerPage}`,
+      );
+
       // Matching backend response: { success: true, count: X, branches: [...] }
       setBranches(res.data.branches || []);
       setTotalCount(res.data.count || 0);
@@ -62,10 +64,10 @@ const AdminBranches = () => {
     onSubmit: async (values) => {
       try {
         if (editingBranch) {
-          await api.put(`/branches/${editingBranch.id}`, values);
+          await api.put(`/admin/branches/${editingBranch.id}`, values);
           toast.success("Branch updated successfully");
         } else {
-          await api.post("/branches", values);
+          await api.post("/admin/branches", values);
           toast.success("Branch created successfully");
         }
         setIsModalOpen(false);
@@ -93,7 +95,7 @@ const AdminBranches = () => {
 
   const confirmDelete = async () => {
     try {
-      await api.delete(`/branches/${editingBranch.id}`);
+      await api.delete(`/admin/branches/${editingBranch.id}`);
       toast.warning("Branch deleted successfully");
       setIsDeleteModalOpen(false);
       fetchBranches();
@@ -120,7 +122,9 @@ const AdminBranches = () => {
 
       <div className="flex justify-between items-center px-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#164778]">Branch Management</h1>
+          <h1 className="text-2xl font-bold text-[#164778]">
+            Branch Management
+          </h1>
           <p className="text-slate-500 text-sm font-medium">
             Configure and manage physical branch locations.
           </p>
@@ -191,7 +195,10 @@ const AdminBranches = () => {
           />
 
           <div className="flex justify-end gap-3 pt-6">
-            <SecondaryButton type="button" onClick={() => setIsModalOpen(false)}>
+            <SecondaryButton
+              type="button"
+              onClick={() => setIsModalOpen(false)}
+            >
               Cancel
             </SecondaryButton>
             <PrimaryButton type="submit" loading={formik.isSubmitting}>

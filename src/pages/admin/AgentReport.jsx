@@ -32,7 +32,7 @@ const AgentReport = () => {
     try {
       // Note: If your backend supports pagination for reports,
       // add `page=${currentPage}&limit=${itemsPerPage}` here
-      const res = await api.get(`/reports/agents?range=${range}`);
+      const res = await api.get(`/admin/reports/agents?range=${range}`);
       setAgents(res.data.data || []);
     } catch (err) {
       console.error("Fetch Agents Error:", err);
@@ -48,7 +48,7 @@ const AgentReport = () => {
 
   const handleViewAgent = async (agent) => {
     try {
-      const res = await api.get(`/reports/agents/${agent.id}?range=${range}`);
+      const res = await api.get(`/admin/reports/agents/${agent.id}?range=${range}`);
       setSelectedAgent(res.data.data);
       setIsViewModalOpen(true);
     } catch (err) {

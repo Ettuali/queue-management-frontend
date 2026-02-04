@@ -34,7 +34,7 @@ const AdminServices = () => {
     setLoading(true);
     try {
       // Use the paginated endpoint you just fixed in the backend
-      const res = await api.get(`/services?page=${currentPage}&limit=${itemsPerPage}`);
+      const res = await api.get(`/admin/services?page=${currentPage}&limit=${itemsPerPage}`);
       
       // Matching backend structure: { success: true, count: X, services: [...] }
       setServices(res.data.services || []);
@@ -67,10 +67,10 @@ const AdminServices = () => {
     onSubmit: async (values) => {
       try {
         if (editingService) {
-          await api.put(`/services/${editingService.id}`, values);
+          await api.put(`/admin/services/${editingService.id}`, values);
           toast.success("Service updated successfully");
         } else {
-          await api.post("/services", values);
+          await api.post("/admin/services", values);
           toast.success("Service created successfully");
         }
         setIsModalOpen(false);
@@ -101,7 +101,7 @@ const AdminServices = () => {
 
   const confirmDelete = async () => {
     try {
-      await api.delete(`/services/${editingService.id}`);
+      await api.delete(`/admin/services/${editingService.id}`);
       toast.warning("Service deleted successfully");
       setIsDeleteModalOpen(false);
       fetchServices();

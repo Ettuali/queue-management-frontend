@@ -34,32 +34,32 @@ const AdminCounters = () => {
 
   // --- API CALLS ---
 
-  const fetchData = async () => {
-    setLoading(true);
-    try {
-      const [counterRes, branchRes] = await Promise.all([
-        api.get(`/counters?page=${currentPage}&limit=${itemsPerPage}`),
-        api.get("/branches"),
-      ]);
+ const fetchData = async () => {
+  setLoading(true);
+  try {
+    const [counterRes, branchRes] = await Promise.all([
+      api.get(`/admin/counters?page=${currentPage}&limit=${itemsPerPage}`),
+      api.get(`/admin/branches`)
+    ]);
 
-      // Ensure data stays sorted by ID numerically
-      const sortedCounters = (counterRes.data.counters || []).sort(
-        (a, b) => a.id - b.id,
-      );
+    const sortedCounters = (counterRes.data.counters || []).sort(
+      (a, b) => a.id - b.id
+    );
 
-      setCounters(sortedCounters);
-      setTotalCount(counterRes.data.count || 0);
-      setBranches(branchRes.data.branches || []);
-    } catch (err) {
-      if (err.response?.status === 401) {
-        toast.error("Session expired. Please login again.");
-      } else {
-        toast.error("Failed to load counter data");
-      }
-    } finally {
-      setLoading(false);
+    setCounters(sortedCounters);
+    setTotalCount(counterRes.data.count || 0);
+    setBranches(branchRes.data.branches || []);
+  } catch (err) {
+    if (err.response?.status === 401) {
+      toast.error("Session expired. Please login again.");
+    } else {
+      toast.error("Failed to load counter data");
     }
-  };
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   useEffect(() => {
     fetchData();
@@ -80,10 +80,10 @@ const AdminCounters = () => {
     onSubmit: async (values) => {
       try {
         if (selectedCounter) {
-          await api.put(`/counters/${selectedCounter.id}`, values);
+          await api.put(`/admin/counters/${selectedCounter.id}`, values);
           toast.success("Counter updated successfully!");
         } else {
-          await api.post("/counters", values);
+          await api.post("/admin/counters", values);
           toast.success("Counter created successfully!");
         }
         setIsFormModalOpen(false);
@@ -99,7 +99,7 @@ const AdminCounters = () => {
 
   const handleEdit = async (counter) => {
     try {
-      const res = await api.get(`/counters/${counter.id}`);
+      const res = await api.get(`/admin/counters/${counter.id}`);
       const data = res.data.counter;
       setSelectedCounter(data);
       formik.setValues({
@@ -115,7 +115,7 @@ const AdminCounters = () => {
 
   const confirmDelete = async () => {
     try {
-      await api.delete(`/counters/${selectedCounter.id}`);
+      await api.delete(`/admin/counters/${selectedCounter.id}`);
       toast.warning("Counter deleted successfully");
       setIsDeleteModalOpen(false);
       fetchData();

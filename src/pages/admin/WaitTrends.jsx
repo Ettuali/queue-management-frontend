@@ -25,7 +25,7 @@ const WaitTrends = () => {
   const fetchTrends = async () => {
     setLoading(true);
     try {
-      const res = await api.get(`/reports/wait-trends?range=${range}`);
+      const res = await api.get(`/admin/reports/wait-trends?range=${range}`);
       setTrends(res.data.data || []);
     } catch (err) {
       console.error("Fetch Trends Error:", err);
@@ -92,7 +92,7 @@ const WaitTrends = () => {
       </div>
 
       {/* Main Chart Card */}
-      <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm">
+      <div className="bg-white p-8 rounded-32px border border-slate-100 shadow-sm">
         <div className="flex items-center gap-2 mb-8">
           <div className="p-2 bg-indigo-50 text-[#164778] rounded-lg">
             <TrendingUp size={20} />
